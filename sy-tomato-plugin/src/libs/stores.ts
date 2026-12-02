@@ -578,6 +578,11 @@ export const nav_compass_scheme = settingFactory("nav_compass_scheme", "tree", S
 // 前后篇（默认，现状）；"history"=浏览历史回退/前进+最新处续读下一篇（数据层 libs/navHistory.ts，
 // localStorage 持久化轨迹）。运行时逐次读非结构键（保存即热切，同 scheme）
 export const nav_compass_flip = settingFactory("nav_compass_flip", "sibling", STORAGE_SETTINGS, null as TSK);
+// 后退/前进两悬浮球总开关（bfkeys 2026-11-10，bear 拍板：两功能独立成球、位置各自
+// 记忆自由摆放）。结构性键=NavFloat.onload 挂载决策读死（保存后钩子热重载生效）
+export const nav_compass_bf_balls = settingFactory("nav_compass_bf_balls", false, STORAGE_SETTINGS, null as TSK);
+// 罗盘内显示后退/前进键（默认关——主形态=上面两球；openCompass 逐次读=重开罗盘热切）
+export const nav_compass_bf_keys = settingFactory("nav_compass_bf_keys", false, STORAGE_SETTINGS, null as TSK);
 // 罗盘浏览轨迹（navflip 数据层，lsfix 2026-10-13 家族战役；原 localStorage
 // sy-tomato-plugin__nav-history-v1）：全时间线浏览记录 t（封顶 200）+游标 c+各父文档下
 // 最后浏览子文档记忆 p（navHistory.ts NavHistoryState）。桌面端随机端口下原档跨重启蒸发=
@@ -670,6 +675,10 @@ export const cardBoxAddConcepts = settingFactory("cardBoxAddConcepts", false, ST
 export const cardBoxReviewDocMenu = settingFactory("cardBoxReviewDocMenu", true, STORAGE_SETTINGS, null as TSK);
 // issue #82：文档标题栏「复习本文档闪卡」按钮开关（默认开；TitleRiffBox 逐事件活读=非结构性键）
 export const cardBoxReviewTitleBtn = settingFactory("cardBoxReviewTitleBtn", true, STORAGE_SETTINGS, null as TSK);
+// issue #84：闪卡编号开关（默认关）——开=编辑器闪卡块左上角灰色圆圈序号 + 文档标题栏
+// 闪卡块总数两处启用；块数口径（一卡块占一号，嵌套父子卡按 DOM 顺序连号，与总数同口径）。
+// RiffNumberBox 逐事件活读+subscribe 即时生效=非结构性键，不进 STRUCTURAL_KEYS
+export const cardBoxRiffNumber = settingFactory("cardBoxRiffNumber", false, STORAGE_SETTINGS, null as TSK);
 // □4（vipdoctree 2026-09-13）：右键「检查失效引用」菜单开关（文档树+编辑器双落点，默认开）
 export const refCleanMenu = settingFactory("refCleanMenu", true, STORAGE_SETTINGS, null as TSK);
 export const cardBoxSpradEvenlyPostpone = settingFactory("cardBoxSpradEvenlyPostpone", true, STORAGE_SETTINGS, null as TSK);
@@ -726,7 +735,6 @@ export const linkBoxSyncHref = settingFactory("linkBoxSyncHref", false, STORAGE_
 export const linkBoxSyncRef = settingFactory("linkBoxSyncRef", false, STORAGE_SETTINGS, null as TSK);
 export const linkBoxSyncBlockAuto = settingFactory("linkBoxSyncBlockAuto", true, STORAGE_SETTINGS, null as TSK);
 export const linkBoxSyncScanDeep = settingFactory("linkBoxSyncScanDeep", true, STORAGE_SETTINGS, null as TSK);
-export const linkBoxSyncRemapChildID = settingFactory("linkBoxSyncRemapChildID", false, STORAGE_SETTINGS, null as TSK);
 export const linkBoxLnkTitle = settingFactory("linkBoxLnkTitle", false, STORAGE_SETTINGS, null as TSK);
 export const linkBoxUseLnkOrRef = settingFactory("linkBoxUseLnkOrRef", false, STORAGE_SETTINGS, null as TSK);
 // 块配对接力浮条（□2 V1 起）：R5 □1 后总开关管全部注册，浮条灰态只剩 VIP 档（gate 退役）
@@ -1005,6 +1013,15 @@ export const mindWireWordWire = settingFactory("mindWireWordWire", true, STORAGE
 // 悬停弹出选色迷你条开关（bear 09-16 反馈：多线文档鼠标扫过频繁弹条打扰）；默认 true=
 // 现状；关后悬停只保留高亮不弹条（触屏长按唤出不受影响——无 hover 打扰问题）
 export const mindWireHoverBar = settingFactory("mindWireHoverBar", true, STORAGE_SETTINGS, null as TSK);
+// 划词快捷颜色（2026-11 流动兔反馈三件小改之二，QuickColor.ts）：总开关＋四个槽各用第几号思源内置字色
+// （1～13）。总开关默认关——不打扰现有用户，要用的人去设置里打开。名字故意不以 checkbox 结尾：那种
+// 名字会被 storageHotReload 当成结构性设置，一改就整插件重载；工具条项照思维导线连线钮的先例恒附，
+// 显隐靠运行时读开关，不必重载
+export const quickColorEnable = settingFactory("quickColorEnable", false, STORAGE_SETTINGS, null as TSK);
+export const quickColor1 = settingFactory("quickColor1", 1, STORAGE_SETTINGS, null as TSK);
+export const quickColor2 = settingFactory("quickColor2", 2, STORAGE_SETTINGS, null as TSK);
+export const quickColor3 = settingFactory("quickColor3", 3, STORAGE_SETTINGS, null as TSK);
+export const quickColor4 = settingFactory("quickColor4", 4, STORAGE_SETTINGS, null as TSK);
 export const aiBoxMenuShow = settingFactory("aiBoxMenuShow", true, STORAGE_SETTINGS, null as TSK);
 export const aiBoxPrompts = settingFactory("aiBoxPrompts", [], STORAGE_SETTINGS, null as TSK);
 export const fastNoteBoxCheckbox = settingFactory("fastNoteBoxCheckbox", false, STORAGE_SETTINGS, null as TSK);
@@ -1053,6 +1070,18 @@ export const commentBoxAnnoViewFontSize = settingFactory("commentBoxAnnoViewFont
 // 侧边栏引文摘要各自独立可调（设置面板三档行），默认 12=现状基线零回归；范围 11~20（面板 select 档位）。
 export const commentBoxAnnoReplyFontSize = settingFactory("commentBoxAnnoReplyFontSize", 12, STORAGE_SETTINGS, null as TSK);
 export const commentBoxAnnoQuoteFontSize = settingFactory("commentBoxAnnoQuoteFontSize", 12, STORAGE_SETTINGS, null as TSK);
+// 批注「就近常显」（2026-12-01，设计 docs/superpowers/specs/2026-12-01-anno-place-design.md「三」第 1 条）：
+// 开着时每条批注是一张小卡片就近排在空白处、引线连回原文（libs/annoLayer.ts）。默认关；开关一改即时生效
+// （annoLayer 自己订阅本 store，不走结构性重载——别登记进 STRUCTURAL_KEYS）
+export const commentBoxAnnoNearby = settingFactory("commentBoxAnnoNearby", false, STORAGE_SETTINGS, null as TSK);
+// 就近常显的引线样式（Pro，2026-12-02 bear 定）：curve 弧线（默认、免费）、straight 直线、dashed 虚线（要激活 Pro）。
+// 没激活时存的是直线、虚线也画弧线（libs/annoLayer.ts 的 effectiveLeaderStyle）。改了即时生效（annoLayer 自己订阅，
+// 只重画引线不重排卡片——别登记进 STRUCTURAL_KEYS）
+export const commentBoxAnnoLeaderStyle = settingFactory("commentBoxAnnoLeaderStyle", "curve", STORAGE_SETTINGS, null as TSK);
+// 就近常显的卡片不透明度（%，2026-12-02 bear 定「默认有一点透明，更突出原文；鼠标碰到的整组才完全不透明」）：
+// 卡片和引线平时按它画，设置里是滑杆（30～100、每格 5，默认 80；取值规矩见 libs/annoLayer.ts 的 cardOpacityOf）。
+// 改了即时生效（annoLayer 自己订阅，只改层上的变量、不重排——别登记进 STRUCTURAL_KEYS）
+export const commentBoxAnnoCardOpacity = settingFactory("commentBoxAnnoCardOpacity", 80, STORAGE_SETTINGS, null as TSK);
 
 // ---------------
 

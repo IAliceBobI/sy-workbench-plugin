@@ -3,7 +3,7 @@
 // 内核侧入口：lifecycle 三钩子 + 双工具（project/task）注册。
 // P1 正式面；P0 spike 探针已退役（proxyFetch/base64UrlEncode 迁至 api.ts 备 P2 飞书用）。
 //
-// 已知契约（docs/agents/debugging/kernel/mcp.md）：
+// 已知契约（docs/agents/debugging/kernel/mcp/index.md）：
 // - goja 全局面无 fetch/setTimeout/console——打点唯一通道 siyuan.logger
 // - lifecycle 三钩子无条件 AssertFunction（null 也会报 not bound），必须绑函数
 // - 注册失败不 rethrow 炸生命周期：catch 记 logger.error 继续

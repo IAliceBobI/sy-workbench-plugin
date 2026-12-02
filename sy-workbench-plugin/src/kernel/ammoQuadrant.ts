@@ -782,7 +782,7 @@ export async function runAmmoMigration(now: Date = new Date()): Promise<AmmoMigr
         const day = shiftDay(today, i);
         out.scannedDays++;
         try {
-            const rows = await readDayItems(day);
+            const rows = await readDayItems(day, now);
             if (rows == null || !rows.length) continue; // 读失败/空板：跳过
             const outcome = migrateLegacyElastic(rows, knownTasks);
             if (!outcome.migrated.length) continue; // 幂等零写判据

@@ -68,11 +68,13 @@ export async function appearanceLang(): Promise<string> {
 }
 
 /** 块读面：某日班表行（SchedItem 形态）。null=rpc 失败（写面见 null 须中止本轮——空数组
- *  只表示合法空板，两者不可合流：写面以空基底落块=当日既有块被 diff 替换清空）。 */
-export async function readDayItems(day: string): Promise<SchedItem[] | null> {
-    const r = await schedBoardReadRpc({ day });
+ *  只表示合法空板，两者不可合流：写面以空基底落块=当日既有块被 diff 替换清空）。
+ *  now=「今天」的判据（读面日窗闸按它滤旧日块），缺省真实时钟；带 now 的编排（迁移）必须把它
+ *  传下去——否则传入的 now 只管扫哪几天，读面照旧按真实今天滤（2026-11 实证）。 */
+export async function readDayItems(day: string, now?: Date): Promise<SchedItem[] | null> {
+    const r = await schedBoardReadRpc({ day }, now);
     if (!r.ok || !Array.isArray(r.items)) return null;
-    return boardRowsToItems(day, r.items);
+    return boardRowsToItems(day, r.items, now);
 }
 
 /** 块读面：日期区间班表行（守卫/周报的跨周原料；逐日 rpc，上限护栏防病态宽区间） */

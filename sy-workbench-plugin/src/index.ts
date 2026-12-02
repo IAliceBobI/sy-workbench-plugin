@@ -42,6 +42,8 @@ import { tomatoI18n } from "../../sy-tomato-plugin/src/tomatoI18n";
 // □3 改键防撞/存量迁移共用层（HotkeyCap 纯逻辑件——HotkeyCap.svelte 大图不可跨插件，本文件只
 // import 纯函数库，CJS 打包图安全）
 import { setPluginHotkey } from "../../sy-tomato-plugin/src/libs/hotkeyCap";
+import { keepDefaultHotkey } from "../../sy-tomato-plugin/src/libs/defaultHotkey";
+import type { ICommand } from "siyuan";
 import "./gui/switcher.css";
 import "./reminder/remind.css";
 import { RemindInjector } from "./reminder/render";
@@ -168,6 +170,12 @@ export default class ProjectPlugin extends Plugin {
     private needSetRemindMigrate = false;
     /** 重载竞态窗守卫：onunload 后 openSetting 早退（review P2-3） */
     private unloaded = false;
+
+    /** 注册命令前先给命令装上「盘上没存过键位时按默认键触发」的保护——不装的话，冷启动后这类命令的
+     *  默认快捷键按不出来（思源 #21711；机制和做法见番茄插件的 libs/defaultHotkey.ts） */
+    public addCommand(command: ICommand) {
+        super.addCommand(keepDefaultHotkey(command, this.name));
+    }
 
     async onload(): Promise<void> {
         debugLog("fe", "frontend onload");

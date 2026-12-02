@@ -53,6 +53,8 @@ type TomatoSettings = {
     cardBoxReviewDocMenu: boolean,
     /** issue #82：文档标题栏「复习本文档闪卡」按钮（.protyle-attr 行内 iconRiffCard 钮） */
     cardBoxReviewTitleBtn: boolean,
+    /** issue #84：闪卡编号（编辑器块左上角圆圈序号+标题栏闪卡块总数，RiffNumberBox） */
+    cardBoxRiffNumber: boolean,
     refCleanMenu: boolean,
     prefixArticlesTagsShow: boolean,
     prefixArticlesTagsGroup: boolean,
@@ -102,6 +104,12 @@ type TomatoSettings = {
     mindWireWordWire: boolean,
     mindWireBlockWire: boolean,
     mindWireHoverBar: boolean,
+    /** 划词快捷颜色（QuickColor.ts）：总开关＋四个槽各用第几号思源内置字色（1～13） */
+    quickColorEnable: boolean,
+    quickColor1: number,
+    quickColor2: number,
+    quickColor3: number,
+    quickColor4: number,
     addSelectionBtnsDesktop: boolean,
     addSelectionBtnsMobile: boolean,
     digestAddReadingpoint: boolean,
@@ -250,6 +258,9 @@ type TomatoSettings = {
     nav_compass_mobile: boolean,
     nav_compass_scheme: string,
     nav_compass_flip: string,
+    // 后退/前进两悬浮球总开关（bfkeys：挂载决策读死）+罗盘内后退/前进键显示（运行时读）
+    nav_compass_bf_balls: boolean,
+    nav_compass_bf_keys: boolean,
     /** lsfix 2026-10-13 家族战役：罗盘浏览轨迹（navHistory.ts NavHistoryState，原 localStorage） */
     navHistory: { v: 1; t: { i: string; n: string }[]; c: number; p?: Record<string, string> },
     graphMaxAllBlocks: string,
@@ -310,7 +321,6 @@ type TomatoSettings = {
     linkBoxSyncHref: boolean,
     linkBoxSyncBlockAuto: boolean,
     linkBoxSyncScanDeep: boolean,
-    linkBoxSyncRemapChildID: boolean,
     linkBoxUseLnkOrRef: boolean,
     pairBarEnabled: boolean,
     pairBarDefaultFunc: string,
@@ -491,6 +501,12 @@ type TomatoSettings = {
     commentBoxAnnoReplyFontSize: number,
     /** 查看态引文分档字号 px（侧边栏引文摘要，11~20，默认 12，陆杰 09-17） */
     commentBoxAnnoQuoteFontSize: number,
+    /** 批注「就近常显」：卡片就近排在空白处＋引线连回原文（2026-12-01，默认关，手机端无效） */
+    commentBoxAnnoNearby: boolean,
+    /** 就近常显的引线样式：curve 弧线（默认）｜straight 直线｜dashed 虚线（后两档 Pro，没激活画弧线） */
+    commentBoxAnnoLeaderStyle: string,
+    /** 就近常显的卡片不透明度（%）：卡片和引线平时按它画，醒目时才 100；滑杆 30～100，默认 80（2026-12-02） */
+    commentBoxAnnoCardOpacity: number,
     linkBoxAttrIconOnHide: boolean,
 };
 
